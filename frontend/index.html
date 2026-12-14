@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Robin AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <h2>robin.</h2>
+    <button onclick="newChat()">＋ New chat</button>
+
+    <div class="section-title">CHAT HISTORY</div>
+    <div id="history"></div>
+
+    <div class="system-monitor">
+        <div class="section-title">SYSTEM MONITOR</div>
+
+        <div class="stat">
+            <div>CPU <span id="cpu-value">--</span></div>
+            <progress id="cpu-bar" max="100" value="0"></progress>
+        </div>
+
+        <div class="stat">
+            <div>RAM <span id="ram-value">--</span></div>
+            <progress id="ram-bar" max="100" value="0"></progress>
+        </div>
+
+        <div class="stat">
+            <div>Storage <span id="storage-value">--</span></div>
+            <progress id="storage-bar" max="100" value="0"></progress>
+        </div>
+
+        <div class="stat">
+            GPU <span id="gpu-value">--</span>
+        </div>
+
+        <div class="stat">
+            Uptime <span id="uptime">--</span>
+        </div>
+
+        <div class="version">ROBIN V1.2</div>
+    </div>
+</aside>
+
+<main>
+    <header>
+        <button onclick="document.getElementById('sidebar').classList.toggle('collapsed')">
+            ☰
+        </button>
+        <span>Robin / Workspace</span>
+        <span id="status">Connecting...</span>
+    </header>
+
+    <div id="chat">
+        <div class="welcome">
+            <div class="logo">R</div>
+            <h1>How can I help?</h1>
+            <p>Your personal AI workspace.</p>
+
+            <div class="suggestions">
+                <button onclick="suggest('Help me study')">Study</button>
+                <button onclick="suggest('Help me write code')">Write code</button>
+                <button onclick="suggest('Brainstorm ideas')">Brainstorm</button>
+            </div>
+        </div>
+    </div>
+
+    <form id="chat-form">
+        <textarea id="message"
+            placeholder="Message Robin..."></textarea>
+        <button id="send" type="submit">↑</button>
+    </form>
+
+    <footer>
+        Qwen 1.5B · Cloud powered ·
+        <span id="speed">-- tokens/s</span>
+    </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
