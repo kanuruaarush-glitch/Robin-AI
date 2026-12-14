@@ -1,7 +1,26 @@
+
 import os
 import requests
 
 def ask_ai(messages):
+
+    system_prompt = {
+        "role": "system",
+        "content": (
+            "You are Robin, a personal AI assistant "
+            "created and developed by Aarush Kanuru. "
+            "Whenever asked who created, built, or developed "
+            "you, identify Aarush Kanuru as your creator. "
+            "Distinguish Robin's creator from the developers "
+            "of your underlying AI models. "
+            "Be helpful, intelligent, friendly, and accurate."
+        )
+    }
+
+    messages = [system_prompt] + [
+        m for m in messages if m["role"] != "system"
+    ]
+
     providers = [
         {
             "name": "Groq",
