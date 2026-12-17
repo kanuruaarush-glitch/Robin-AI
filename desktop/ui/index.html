@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robin · Cowork for Windows</title><link href="style.css" rel="stylesheet">
+</head><body>
+<header><strong>robin.</strong><span>Cowork for Windows</span><button id="quit">Stop Robin</button></header>
+<main>
+<div class="eyebrow">ON THIS PC</div>
+<h1>What should I set up?</h1>
+<p>Pick a routine or type a list of apps and sites. Review the steps before running.</p>
+<form id="request">
+<input id="prompt" aria-label="Apps and sites" placeholder="Open Notepad, Calculator and Kaggle" maxlength="250" required>
+<button class="primary">Review</button></form>
+<div id="presets">
+<button data-list="calculator,note,khan">Study session</button>
+<button data-list="github,kaggle,note">Robin project</button>
+<button data-list="paint,notepad">Sketch an idea</button>
+</div>
+<details><summary>Available apps and sites</summary><div id="actions"></div></details>
+<section id="review" hidden>
+<h2>Review steps</h2>
+<ol id="steps"></ol>
+<div id="write" hidden><label for="note">New text file in your Robin Notes folder</label>
+<textarea id="note" rows="5" maxlength="10000"></textarea></div>
+<button id="run" class="primary">Run selected steps</button>
+<button id="cancel">Cancel</button>
+</section>
+<section>
+<h2>Organize a folder</h2>
+<p>Preview up to 100 documents, tables, photos, audio and video files at a time. Move them into Robin Sorted by type. Subfolders and existing destinations are skipped.</p>
+<button id="choose">Choose folder…</button>
+<p id="path"></p>
+<div id="files"></div>
+<button id="move" class="primary" hidden>Move listed files</button>
+<button id="undo" hidden>Undo last batch</button>
+<p>Undo is available for the most recent batch until you stop Robin.</p>
+</section>
+<section><h2>Activity</h2><div role="status" id="log">Ready.</div></section>
+</main><script src="app.js"></script></body></html>

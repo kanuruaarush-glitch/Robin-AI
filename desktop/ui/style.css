@@ -1,0 +1,19 @@
+:root{color-scheme:dark;font:16px/1.5 "Segoe UI",sans-serif;background:#080808;color:#fafafa}
+*{box-sizing:border-box}
+body{margin:0} header{display:flex;align-items:center;gap:20px;border-bottom:1px solid #292929;padding:16px 5%;font-size:14px}
+header strong{font-size:26px;letter-spacing:-1.7px}header button{margin-left:auto}
+main{width:min(760px,91%);margin:7vh auto}
+.eyebrow,summary{font-size:13px;color:#bbb}
+.eyebrow{letter-spacing:2px}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-2px;line-height:1.1;margin:14px 0}
+p{color:#bcbcbc;overflow-wrap:anywhere}
+form{display:flex;align-items:center;gap:8px;border:1px solid #555;border-radius:18px;padding:10px;background:#151515;margin:24px 0 14px}
+input,textarea{font:inherit;background:transparent;color:white;padding:10px;border:0;min-width:0;accent-color:white}
+#prompt{flex:1}
+button{cursor:pointer;color:white;background:#191919;border:1px solid #393939;border-radius:28px;padding:10px 17px;font:500 14px "Segoe UI",sans-serif;margin:3px 1px}
+button:hover{background:#303030}button:disabled{opacity:.5;cursor:wait}.primary{background:white;color:black}.primary:hover{background:#ddd}
+section{border-top:1px solid #343434;margin-top:30px;padding:16px 0}
+details{margin:14px 0}summary{cursor:pointer}h2{font-size:22px;margin:6px 0;letter-spacing:-.6px}
+textarea{display:block;width:100%;border:1px solid #555;border-radius:12px;margin:8px 0 15px}
+#files,#log{max-height:270px;overflow:auto;overflow-wrap:anywhere;font-size:14px}
+#files div,#log div{padding:7px;border-bottom:1px solid #292929}

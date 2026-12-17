@@ -14,6 +14,12 @@ Import Robin.ipynb into a private Kaggle notebook, select an available GPU accel
 
 ## Cowork
 
-Open Cowork to add and rename tasks, set dates and statuses, filter by progress, undo the last deletion, or download CSV. Tasks are stored per browser and origin. They are separate from Convex chat history. Planning creates an editable draft containing open tasks. Sending that draft shares it with the configured chat provider and history store.
+Open Cowork to download the optional Windows app or browser extension. The desktop app runs on the laptop and has an allowlist of local actions. It has no cloud account, remote controller or background startup. See desktop/README.txt. The separate extension groups selected pages in their own window. See extension/README.txt.
 
-Robin renders basic pipe tables with a Markdown separator row. Export a table or add its first column to Cowork. This skips identical task names and uses the first ISO date found in each row.
+To build both downloads from source, install Go 1.25+ and Python 3.10+ and run `python package_cowork.py` at the repository root before starting Flask. The downloads are served from dist. The source archive provided with the preview already includes the two ZIPs.
+
+## Tasks
+
+Open Tasks to add and rename tasks, set dates and statuses, filter by progress, undo the last deletion, or download CSV. Tasks are stored per browser and origin. They are separate from Convex chat history. Planning creates an editable draft containing open tasks. Sending that draft shares it with the configured chat provider and history store.
+
+Robin renders basic pipe tables with a Markdown separator row. Export a table or add its first column to Tasks. This skips identical task names and uses the first ISO date found in each row.

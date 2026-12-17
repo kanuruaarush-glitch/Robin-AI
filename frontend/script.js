@@ -254,15 +254,18 @@ try {
     byId("saveInfo").textContent = "Storage unavailable. Export your tasks before leaving.";
 }
 
-function showBoard(on) {
+function showBoard(on, desktop = false) {
+    byId("cowork").hidden = !desktop;
     closeDrawer();
     byId("board").hidden = !on;
-    for (const el of [chat, form, document.querySelector("footer")]) el.hidden = on;
-    byId("workTab").setAttribute("aria-pressed", String(on));
-    byId("chatTab").setAttribute("aria-pressed", String(!on));
-    if (!on) resize();
+    for (const el of [chat, form, document.querySelector("footer")]) el.hidden = on || desktop;
+    byId("workTab").setAttribute("aria-pressed", String(desktop));
+    byId("tasksTab").setAttribute("aria-pressed", String(on));
+    byId("chatTab").setAttribute("aria-pressed", String(!on && !desktop));
+    if (!on && !desktop) resize();
 }
-byId("workTab").onclick = () => showBoard(true);
+byId("workTab").onclick = () => showBoard(false,true);
+byId("tasksTab").onclick = () => showBoard(true);
 byId("chatTab").onclick = () => showBoard(false);
 
 function saveTasks() {
@@ -402,7 +405,7 @@ function renderReply(target, content) {
         csv.textContent = "Export CSV";
         csv.onclick = () => exportCSV(rows);
         const add = document.createElement("button");
-        add.textContent = "Add first column to Cowork";
+        add.textContent = "Add first column to Tasks";
         add.onclick = () => {
             const names = new Set(tasks.map(t => t.name));
             const imported = [];

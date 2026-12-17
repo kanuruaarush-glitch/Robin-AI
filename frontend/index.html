@@ -52,11 +52,47 @@
         </button>
         <button id="chatTab" aria-pressed="true">Chat</button>
         <button id="workTab" aria-pressed="false">Cowork</button>
+        <button id="tasksTab" aria-pressed="false">Tasks</button>
         <span id="status">Connecting...</span>
     </header>
 
+    <section id="cowork" hidden>
+        <div class="intro">
+            <span class="eyebrow">ROBIN &nbsp; / &nbsp; COWORK</span>
+            <h1>Work on my laptop</h1>
+            <p>Choose what Robin can do. Desktop actions run on your PC after you review them.</p>
+        </div>
+        <article>
+            <div class="machine">
+                <svg width="58" height="50" viewBox="0 0 58 50" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="6" width="42" height="30" rx="4"/><path d="M3 41h52M22 21h14m-7-7v14M24 16l10 10m-10 0 10-10"/></svg>
+                <div><h2>Windows desktop</h2><span>Windows 10 &amp; 11 · x64</span></div>
+            </div>
+            <p>Start a study session, open apps or write notes. Sort a folder by file type with a preview and undo.</p>
+            <a href="/Robin-Windows.zip" download class="primary">Download for Windows ↓</a>
+            <details><summary>How to start</summary>
+                <ol><li>Extract the ZIP. The app is unsigned. Review the included source before running it.</li>
+                <li>Open Robin-Cowork.exe. It starts a private page on this PC.</li>
+                <li>Pick a routine or type “Open Notepad and Calculator”. Review the list and run the steps.</li>
+                <li>Select Stop Robin to end the session.</li></ol>
+            </details>
+        </article>
+        <article>
+            <div class="machine">
+                <svg width="58" height="50" viewBox="0 0 58 50" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="6" width="48" height="36" rx="5"/><path d="M5 16h48M12 11h3m3 0h3M25 23v11l3-3 3 5 3-2-3-5h5z"/></svg>
+                <div><h2>Browser tabs</h2><span>Opera · Chrome · Edge</span></div>
+            </div>
+            <p>Find a page, switch to it or gather selected tabs into a new work window.</p>
+            <a href="/Robin-Tabs.zip" download>Download tab extension ↓</a>
+            <details><summary>How to add it in Opera</summary>
+                <ol><li>Extract the ZIP and open opera://extensions on your laptop.</li>
+                <li>Turn on Developer mode and select Load unpacked. Choose the folder with manifest.json.</li>
+                <li>Open Robin Cowork Tabs from Extensions. It uses tab titles and addresses in this window only.</li></ol>
+            </details>
+        </article>
+        <p class="privacy">This page has no access to your desktop. Neither tool needs a Robin login.</p>
+    </section>
     <section id="board" hidden>
-        <div class="row"><h1>Cowork</h1><button id="export">Export CSV</button></div>
+        <div class="row"><h1>Tasks</h1><button id="export">Export CSV</button></div>
         <p id="saveInfo">Tasks stay in this browser. Export a copy to keep a backup.</p>
         <form id="addTask" class="row">
             <input id="taskName" required placeholder="Add a task…" aria-label="New task">

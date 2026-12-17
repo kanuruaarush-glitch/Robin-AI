@@ -6,3 +6,5 @@ __pycache__/
 server_backup.py
 server_before_cloud.py
 node_modules/
+
+/dist/

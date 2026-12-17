@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Robin Cowork Tabs",
+  "version": "1.0.0",
+  "description": "Find open pages and move selected tabs into a new work window. Works locally.",
+  "background": {"service_worker":"worker.js"},
+  "permissions": ["tabs"],
+  "action": { "default_popup": "popup.html", "default_title": "Robin Cowork" },
+  "content_security_policy": {"extension_pages": "default-src 'self'; connect-src 'none'"}
+}

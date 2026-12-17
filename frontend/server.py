@@ -1,3 +1,4 @@
+from pathlib import Path
 from ai_engine import ask_ai
 from flask import Flask, request, jsonify, send_from_directory
 import requests
@@ -16,6 +17,12 @@ def css():
 @app.route("/script.js")
 def js():
     return send_from_directory(".", "script.js")
+
+@app.route("/Robin-Windows.zip")
+@app.route("/Robin-Tabs.zip")
+def companion():
+    return send_from_directory(Path(__file__).resolve().parents[1] / "dist",
+                               request.path[1:], as_attachment=True)
 
 @app.route("/chats")
 def chats():
