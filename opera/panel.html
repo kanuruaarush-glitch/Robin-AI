@@ -1,0 +1,32 @@
+<nav aria-label="Robin workspace">
+  <button id="chatTab" aria-pressed="true">Chat</button>
+  <button id="workTab" aria-pressed="false">Cowork</button>
+  <button id="tasksTab" aria-pressed="false">Tasks</button>
+  <div class="style">
+    <select aria-label="Draft reply instructions" id="tone">
+      <option value="Reply naturally and keep it conversational. ">Natural</option>
+      <option value="Give me a quick, direct answer in two sentences. ">Quick</option>
+      <option value="Teach me step by step with a worked example. ">Study</option>
+    </select>
+    <button id="draft">Add to draft</button>
+  </div>
+</nav>
+<div id="tray" hidden>
+  <button id="back">← Back to chat</button>
+  <section id="cowork" hidden>
+    <h1>Cowork</h1>
+    <article><h2>Windows workspace</h2>
+      <p>In your extracted download, open the Windows folder and launch Robin-Cowork.exe. Choose a study session, open apps, create a note or preview file sorting. Review the steps on your laptop before running them.</p>
+      <p>Windows 10 or 11 · x64 · Unsigned app with source included</p></article>
+    <article><h2>Organize tabs</h2>
+      <p>Open Opera’s Extensions menu and choose Robin Cowork. Find a tab or select pages and move them into a new window.</p></article>
+    <article><h2>Table to tasks</h2>
+      <p>Paste a Markdown table from a reply. Export the rows or turn the first column into tasks.</p>
+      <textarea id="paste" aria-label="Markdown table" rows="4" placeholder="Paste a table…"></textarea>
+      <button id="format">Format table</button>
+      <button id="sample">Try an example</button>
+      <div id="formatted"></div>
+    </article>
+  </section>
+  <!-- TASK_PANEL -->
+</div>

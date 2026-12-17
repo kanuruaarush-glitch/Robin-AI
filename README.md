@@ -23,3 +23,7 @@ To build both downloads from source, install Go 1.25+ and Python 3.10+ and run `
 Open Tasks to add and rename tasks, set dates and statuses, filter by progress, undo the last deletion, or download CSV. Tasks are stored per browser and origin. They are separate from Convex chat history. Planning creates an editable draft containing open tasks. Sending that draft shares it with the configured chat provider and history store.
 
 Robin renders basic pipe tables with a Markdown separator row. Export a table or add its first column to Tasks. This skips identical task names and uses the first ISO date found in each row.
+
+## Original Robin page in Opera
+
+[Download Robin Cowork for Opera](https://github.com/kanuruaarush-glitch/Robin-AI/raw/refs/heads/robin-cowork/downloads/Robin-Opera.zip) and follow [the setup steps](opera/README.md). The ZIP includes the optional unsigned Windows x64 helper and its source.

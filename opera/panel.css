@@ -1,0 +1,17 @@
+:host{all:initial;display:block;--muted:#bdbdbd;--accent:#fff;font:14px/1.5 system-ui,sans-serif;color:white;color-scheme:dark}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#101010;border-bottom:1px solid #303030;padding:8px 12px}
+button,select{font-size:13px;padding:8px 12px;border:1px solid #393939;background:#181818;color:white;border-radius:20px}
+button[aria-pressed=true],#format{background:white;color:black}
+.style{margin-left:auto;display:flex;gap:4px}
+#tray{position:absolute;top:100%;left:0;right:0;max-height:65dvh;overflow:auto;overscroll-behavior:contain;background:#0b0b0b;padding:14px;box-shadow:0 20px 32px #0009;border-bottom:1px solid #555}
+#cowork{display:block;padding:10px 0}
+#cowork article{margin:12px 0;padding:18px}
+#cowork article p{min-height:0;margin:12px 0}
+#cowork h1{font-size:32px}
+#cowork h2{margin:0;font-size:19px}
+#board{padding:10px 0}
+#board p,#cowork p{color:#bbb}
+#paste{display:block;width:100%;background:#202020;border-radius:10px;margin:12px 0}
+#formatted{overflow-wrap:anywhere}
+#formatted button{margin:4px}
+@media(max-width:620px){.style{margin:0}nav{padding:6px}button,select{padding:7px 10px}}
