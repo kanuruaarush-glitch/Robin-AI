@@ -1,0 +1,65 @@
+/* Scoped to Robin's authenticated workspace. */
+body:has(.rb-main) {background:#080808;color:#fff;color-scheme:dark;accent-color:white}
+.rb-main,.rb-side {font-family:Inter,Arial,sans-serif;color:#fff;min-width:0}
+.rb-main {background:#080808;display:flex;flex-direction:column;min-height:0}
+.rb-side {background:#111!important;border-right:1px solid #292929!important;padding:22px 14px!important;overflow:auto}
+.rb-side h2 {font-size:30px;letter-spacing:-2px;margin:0 0 25px}
+.rb-side>button:first-of-type,.rb-side .new-chat {background:#222;border:1px solid #404040;border-radius:28px;padding:12px;color:white;font-size:14px}
+.rb-side .section-title {color:#bbb;letter-spacing:1.5px;margin:21px 0 12px;font-size:10px}
+.rb-side #history {min-height:80px;overflow:auto}
+.rb-side #history button {color:#eee;text-align:left;border:none;background:none;border-radius:10px}
+.rb-side #history button:hover,.rb-side>button:hover {background:#2a2a2a}
+.rb-downloads {flex:none}
+.rb-downloads a {display:block;width:fit-content;padding:5px 0 8px;font-size:15px;color:#fff;text-decoration:none}
+.rb-downloads a:hover {text-decoration:underline}
+.rb-monitor {border-top:1px solid #303030;margin-top:16px;padding-top:16px;color:#bbb;font-size:13px}
+.rb-monitor summary {cursor:pointer}
+.rb-monitor .system-monitor {border:none}
+.rb-monitor .section-title {display:none}
+.rb-top {display:flex!important;align-items:center;gap:14px!important;flex:none;min-width:0;background:#080808!important;padding:16px 22px!important;border-bottom:1px solid #282828!important}
+.rb-top [hidden],#robin-cowork-panel[hidden] {display:none!important}
+.rb-top>button,#robin-tabs button {cursor:pointer;color:white;background:transparent;border:0;border-radius:8px;padding:12px;font:14px Arial,sans-serif;white-space:nowrap}
+.rb-top #status,.rb-top .status {margin-left:auto;color:#ddd!important;font:12px Arial,sans-serif}
+#robin-tabs {min-width:0}
+#robin-tabs nav {display:flex;align-items:center;gap:14px;background:transparent}
+#robin-tabs button:hover,.rb-top>button:hover {background:#202020}
+#robin-tabs button[aria-pressed="true"] {background:#fff;color:black}
+#robin-cowork-panel {display:block;flex:1;min-height:0;overflow:auto;background:#080808}
+.rb-view :is(.rb-chat,.rb-composer,footer) {display:none!important}
+.rb-main .rb-chat {box-sizing:border-box;background:#080808;max-width:850px;width:100%;padding:30px;margin:0 auto;min-height:0;flex:1;overflow:auto}
+.rb-chat :is(.message,.msg) {line-height:1.7;font-size:16px;overflow-wrap:anywhere;margin-bottom:22px}
+.rb-chat :is(.user,.user-message,[data-role="user"]) {width:fit-content!important;max-width:85%;margin-left:auto!important;background:#353535!important;color:white!important;padding:12px 19px!important;border:0!important;border-radius:22px 22px 5px 22px!important}
+.rb-chat :is(.assistant,.assistant-message,.bot,[data-role="assistant"]) {border:none!important;background:transparent!important;color:#f5f5f5!important;padding:8px 0!important;margin-left:0}
+.rb-chat :is(.assistant,.assistant-message,.bot,[data-role="assistant"]):not(:has(.avatar,.role,.author))::before {display:block;content:"✦  Robin";font-weight:600;color:#fff;margin-bottom:6px}
+.rb-chat .welcome .logo {background:white;color:black;border:none;border-radius:50%;font-size:0;box-shadow:0 0 60px #ffffff1a}
+.rb-chat .welcome .logo::before {content:"✦";font-size:30px}
+.rb-chat .suggestions button {border-radius:25px;background:#222;border-color:#444;color:#fff;padding:11px 19px}
+.rb-main .rb-composer {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0;background:#212121!important;border:1px solid #424242!important;box-sizing:border-box;border-radius:24px!important;width:92%!important;max-width:800px!important;margin:14px auto 0!important;padding:12px!important;min-width:0}
+.rb-main.rb-view .rb-composer {display:none!important}
+.rb-composer:focus-within {border-color:#999!important}
+.rb-composer .rb-editor {box-sizing:border-box;width:100%;flex:none;resize:none;min-height:49px;max-height:22vh;line-height:1.5;font-size:16px;padding:12px!important;background:transparent!important;border:0!important;color:white}
+.rb-editor::placeholder {color:#b6b6b6}
+.rb-composer:not(.rb-expanded) .rb-extra {display:none!important}
+.rb-composer .rb-actions {display:flex;align-items:center;gap:8px;flex:none;margin:0;padding:0;width:100%}
+.rb-composer #tone,.rb-composer .rb-more {background:#2e2e2e;color:white;border:1px solid #505050;border-radius:24px;padding:7px 12px;font-size:13px;cursor:pointer}
+.rb-composer .rb-more {width:34px;height:34px;padding:0;font-size:20px}
+.rb-composer .rb-send {box-sizing:border-box;display:grid;place-items:center;margin-left:auto!important;background:white!important;color:#111!important;border:0!important;border-radius:50%!important;width:42px!important;height:42px!important;min-width:42px;padding:0!important;font-size:22px}
+.rb-composer .rb-send:disabled {opacity:.65}
+.rb-composer.rb-expanded .rb-actions {margin-top:9px}
+.rb-main footer {font-size:11px;color:#aaa;text-align:center;padding:12px}
+.rb-main button:focus-visible,.rb-main select:focus-visible {outline:2px solid white;outline-offset:2px}
+@media(max-width:960px){
+ .rb-top {padding:12px!important;gap:6px!important}
+ #robin-tabs nav {gap:5px}
+ #robin-tabs button,.rb-top>button {padding:11px}
+}
+@media(max-width:760px){
+ .rb-side:not(.collapsed) {position:fixed!important;inset:0 auto 0 0;max-width:80vw;z-index:9999}
+ .rb-side.collapsed {display:none!important}
+ .rb-main .rb-chat {padding:19px 16px}
+ .rb-main .rb-composer {width:94%!important;padding:9px!important}
+ .rb-top {padding:9px!important;flex-wrap:wrap}
+ .rb-top>button,#robin-tabs button {padding:9px;font-size:13px}
+ #robin-tabs nav {gap:3px}
+ .rb-top #status,.rb-top .status {font-size:10px}
+}

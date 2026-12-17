@@ -1,16 +1,14 @@
 <nav aria-label="Robin workspace">
-  <button id="chatTab" aria-pressed="true">Chat</button>
-  <button id="workTab" aria-pressed="false">Cowork</button>
-  <button id="tasksTab" aria-pressed="false">Tasks</button>
-  <div class="style">
-    <select aria-label="Draft reply instructions" id="tone">
-      <option value="Reply naturally and keep it conversational. ">Natural</option>
+  <button type="button" id="chatTab" aria-pressed="true">Chat</button>
+  <button type="button" id="workTab" aria-pressed="false">Cowork</button>
+  <button type="button" id="tasksTab" aria-pressed="false">Tasks</button>
+</nav>
+    <select aria-label="Reply style" title="Add editable style instructions to your draft" id="tone">
+      <option value="">Natural</option>
       <option value="Give me a quick, direct answer in two sentences. ">Quick</option>
       <option value="Teach me step by step with a worked example. ">Study</option>
     </select>
-    <button id="draft">Add to draft</button>
-  </div>
-</nav>
+
 <div id="tray" hidden>
   <button id="back">← Back to chat</button>
   <section id="cowork" hidden>
