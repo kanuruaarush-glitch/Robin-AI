@@ -9,7 +9,7 @@
 <body>
 
 <aside class="sidebar" id="sidebar">
-    <h2>robin.</h2>
+    <h2>robin<span>.</span></h2>
     <button onclick="newChat()">＋ New chat</button>
 
     <div class="section-title">CHAT HISTORY</div>
@@ -47,18 +47,35 @@
 
 <main>
     <header>
-        <button onclick="document.getElementById('sidebar').classList.toggle('collapsed')">
+        <button aria-label="Toggle sidebar" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">
             ☰
         </button>
-        <span>Robin / Workspace</span>
+        <button id="chatTab" aria-pressed="true">Chat</button>
+        <button id="workTab" aria-pressed="false">Cowork</button>
         <span id="status">Connecting...</span>
     </header>
 
+    <section id="board" hidden>
+        <div class="row"><h1>Cowork</h1><button id="export">Export CSV</button></div>
+        <p id="saveInfo">Tasks stay in this browser. Export a copy to keep a backup.</p>
+        <form id="addTask" class="row">
+            <input id="taskName" required placeholder="Add a task…" aria-label="New task">
+            <button>+ Add</button>
+        </form>
+        <div class="row"><span id="count"></span>
+            <select aria-label="Filter tasks" id="filter"><option>All</option><option>To do</option><option>Doing</option><option>Done</option></select>
+        </div>
+        <progress id="progress" aria-label="Completed tasks"></progress>
+        <div class="scroll"><table><thead><tr><th>Task</th><th>Status</th><th>Due date</th><th></th></tr></thead>
+        <tbody id="tasks"></tbody></table></div>
+        <div class="row"><button id="plan">Plan open tasks with Robin ↗</button><button id="undo" hidden>Undo delete</button></div>
+        <p>Review the draft in Chat before sending it.</p>
+    </section>
     <div id="chat">
         <div class="welcome">
-            <div class="logo">R</div>
-            <h1>How can I help?</h1>
-            <p>Your personal AI workspace.</p>
+            <div class="logo">✦</div>
+            <h1>What’s on your mind?</h1>
+            <p>Pick a starting point or ask me anything.</p>
 
             <div class="suggestions">
                 <button onclick="suggest('Help me study')">Study</button>
@@ -70,13 +87,18 @@
 
     <form id="chat-form">
         <textarea id="message"
-            placeholder="Message Robin..."></textarea>
-        <button id="send" type="submit">↑</button>
+            aria-label="Message Robin" rows="1" placeholder="Ask Robin anything…"></textarea>
+        <div class="tools">
+            <select id="tone" aria-label="Reply style">
+                <option value="natural">Natural</option>
+                <option value="quick">Quick</option>
+                <option value="study">Study</option>
+            </select>
+            <button aria-label="Send message" id="send" type="submit">↑</button></div>
     </form>
 
     <footer>
-        Qwen 1.5B · Cloud powered ·
-        <span id="speed">-- tokens/s</span>
+        <span id="model">Enter to send · Shift + Enter for a new line</span>
     </footer>
 </main>
 

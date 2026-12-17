@@ -61,7 +61,7 @@ def chat():
             "content": text
         })
 
-        result = ask_ai(context[-10:])
+        result = ask_ai(context[-10:], data.get("style", "natural"))
 
         memory(
             "saveMessage",
@@ -174,7 +174,7 @@ def chat_stream():
                 "content": text
             })
 
-            result = ask_ai(context[-10:])
+            result = ask_ai(context[-10:], data.get("style", "natural"))
             answer = result["message"]["content"]
 
             yield json.dumps({
@@ -197,6 +197,7 @@ def chat_stream():
 
             yield json.dumps({
                 "done": True,
+                "model": result["model"],
                 "chatId": cid
             }) + "\n"
         except Exception as e:
@@ -210,4 +211,5 @@ def chat_stream():
         mimetype="application/x-ndjson",
         headers={"Cache-Control": "no-cache"}
     )
-app.run(host="0.0.0.0", port=8000, debug=False)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8000, debug=False)
